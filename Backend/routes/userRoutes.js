@@ -27,6 +27,7 @@ router.put("/:id",
     updateUser
 );
 router.delete("/:id", deleteUser);
+
 /*
 router.post("/register",(req,res)=>{
     res.status(200).json({

@@ -198,10 +198,10 @@ export const deleteUser = async (req, res) => {
     }
 };
 
-export default {
-    registerUser,
-    getAllUsers,
-    getUserById,
-    updateUser,
-    deleteUser
-};
+// export default {
+//     registerUser,
+//     getAllUsers,
+//     getUserById,
+//     updateUser,
+//     deleteUser
+// };

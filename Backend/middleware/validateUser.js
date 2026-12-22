@@ -84,8 +84,8 @@ export const validateRequest = (req, res, next) => {
     next();
 };
 
-export default {
-    registerValidation,
-    updateValidation,
-    validateRequest
-}
+// export default {
+//     registerValidation,
+//     updateValidation,
+//     validateRequest
+// }

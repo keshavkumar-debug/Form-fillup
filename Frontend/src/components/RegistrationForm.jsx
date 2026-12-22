@@ -21,7 +21,7 @@ const  RegistrationForm = ({ onUserAdded }) => {
         }));
     };
     const handleSubmit = async (e)=>{
-        e.prevenDefault();
+        e.preventDefault();
         setLoading(true);
         setMessage("");
         setError("");
@@ -44,8 +44,9 @@ const  RegistrationForm = ({ onUserAdded }) => {
             const validationErrors = err.response?.data?.errors;
             setError(
                 validationErrors?.map((item) => item.message).join(", ") ||
-                 err.response?.data?.message ||
-                  "Registration failed"
+                err.response?.data?.message ||
+                err.message ||
+                "Registration failed"
             );
         } finally {
             setLoading(false);
@@ -71,9 +72,11 @@ const  RegistrationForm = ({ onUserAdded }) => {
                 />
                 <input type="tel"
                         name="phone"
-                        placeholder="Phone Number"
+                        placeholder="Phone Number (10 digits)"
                         value={formData.phone}
                         onChange={handleChange}
+                        pattern="[0-9]{10}"
+                        title="Phone number must contain 10 digits"
                         required
                 />
                 <input type="password"
